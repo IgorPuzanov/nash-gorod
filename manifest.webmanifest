@@ -1,0 +1,23 @@
+{
+  "name": "Наш город",
+  "short_name": "Наш город",
+  "lang": "ru",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#594082",
+  "theme_color": "#564080",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

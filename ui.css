@@ -1,0 +1,64 @@
+body{background:#35294e;color:#553867;overflow:hidden}
+#game{width:100%;height:100dvh;min-height:0;border-radius:0;background:linear-gradient(#594082,#a49ada 40%,#ebdfff 78%,#bea8ed)}
+#help,#movecontrols{display:none!important}
+.pill,.round,.group,#panel,#camera button{background:linear-gradient(#fffdf9,#ffeefa);border:2px solid white;box-shadow:0 3px 0 #8159a7,0 6px 12px #47214652}
+.pill{white-space:nowrap}
+#coins{color:#873c21;background:linear-gradient(#ffe58c,#ffae42)}
+#nav svg{height:28px;width:30px;margin:auto}
+.round small{font-weight:800}
+.group{align-items:center;border-radius:28px;padding:3px;gap:2px}
+.group button{background:transparent;padding:1px;border-radius:50%;min-width:44px;min-height:44px;font-size:24px}
+.group button.selected,.choices button.on,.tabs .on{background:#fbc7da;box-shadow:inset 0 0 0 2px #de82aa;outline:none}
+#people svg{width:42px;height:42px;display:block}
+#camera button,.tabs button,.close,#back{min-height:44px;min-width:44px}
+#camera{top:62px}
+#panel{background:#fff7fa;scrollbar-width:thin}
+.panelhead{background:#fff7fa;position:sticky;top:-12px;padding:5px 0;z-index:2}
+.choices button{background:#f1e8fb}
+.choices svg{height:70px;width:86px}
+.choices i{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px #64375866}
+#game.dress #scene{width:57%}
+#game.dress #panel{top:62px;bottom:12px;width:42%}
+#game.dress #coins{display:none}
+#scene{background:#8d82ba;user-select:none;-webkit-user-select:none}
+#scene .hot:hover{filter:none}
+@media(orientation:portrait) and (max-width:800px){
+ #scene{top:calc(60px + env(safe-area-inset-top));height:calc(100% - 192px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+ #camera{top:calc(70px + env(safe-area-inset-top))}
+ #nav{bottom:calc(9px + env(safe-area-inset-bottom))}
+ #bottom{bottom:calc(70px + env(safe-area-inset-bottom))}
+ #game.dress #scene{width:100%;height:calc(51% - 60px - env(safe-area-inset-top))}
+ #game.dress #panel{top:51%;width:auto}
+ #back{margin-left:auto}
+ .round{border-radius:19px}
+ #toast{bottom:calc(147px + env(safe-area-inset-bottom))}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #nav{top:57px;gap:4px}.round{height:45px}#camera{top:57px}
+ #panel{top:49px;bottom:67px}.pill{padding:5px 9px}
+ #game.dress #panel{top:51px}
+}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.05)}}
+@keyframes breath{to{transform:rotate(2.4deg) translateY(1px)}}
+@keyframes stride{from{transform:rotate(-11deg)}to{transform:rotate(10deg) translateY(-6px)}}
+@keyframes hello{from{transform:rotate(-110deg)}to{transform:rotate(-146deg)}}
+@keyframes snow{from{opacity:0}30%{opacity:.85}to{opacity:0;transform:translate(23px,130px)}}
+.blink{transform-origin:20px 4px;animation:blink 4.7s infinite}
+[data-person="1"] .blink{animation-delay:-1.6s}
+.nod{animation:breath 2.4s ease-in-out infinite alternate;transform-origin:0 38px}
+.wave,.arm{transform-origin:23px -106px}
+.wave{animation:hello .23s ease-in-out infinite alternate}
+.leg{transform-origin:11px -62px}
+.walking .arm,.walking .leg{animation:stride .27s ease-in-out infinite alternate}
+.walking .leg.side1,.walking .arm.side-1{animation-delay:-.27s}
+.flake{animation:snow 8s linear infinite}
+.storm .flake{animation-duration:1.2s}
+@media(prefers-reduced-motion:reduce){.flake,.nod,.blink{animation:none}}
+[data-emote] svg{display:block;width:40px;height:40px;margin:auto}
+[data-emote=wave]::after{content:'✦';position:absolute;color:#ffb21e;bottom:6px;font-size:19px}
+@media(orientation:landscape){#game:not(.dress) #scene{max-width:285.71dvh;margin:auto}}
+@keyframes stride{from{transform:rotate(-3deg)}to{transform:rotate(4deg) translateY(-9px)}}
+@keyframes swing{to{transform:rotate(-18deg)}}
+.walking .arm{animation-name:swing}
+@media(max-width:340px){.group{gap:0;padding:2px}.group button{min-width:42px}.pill{padding:6px 4px}#place{max-width:85px}}
+button>*{pointer-events:none}
