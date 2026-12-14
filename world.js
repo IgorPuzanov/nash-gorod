@@ -3,7 +3,7 @@ const atlas=(y=0)=>`<image href="rooms.png" y="${y}" width="960" height="1120" p
 function room(){
  if(loc==='cafe')return atlas(-560)+zone('food',0,48,330,365)+zone('food',730,160,230,210)
  const overlay=(deg,d)=>deg?`<clipPath id="part${d.length}">${path(d,'white')}</clipPath><g clip-path="url(#part${d.length})" style="filter:hue-rotate(${deg}deg)">${atlas()}</g>`:''
- return atlas()+overlay([0,215,93][state.wall%3],'M0 0H960V320H828V131Q758 5 680 130V319H620V0H317V319H236V207H0Z')+overlay(state.room%2*270,'M0 225L186 225L239 284V350L0 398Z')+zone('bed',0,170,260,230)+zone('decor',664,60,200,315)
+ return atlas()+overlay([0,215,93][state.wall%3],'M0 0H354V320H274V205H0Z M695 0H960V320H945V60H724V320H695Z')+overlay(state.room%2*270,'M0 225L186 225L239 284V350L0 398Z')+zone('bed',0,170,260,230)+zone('decor',664,60,200,315)
 }
 function town(){
  return '<image href="town.png" width="1600" height="560" preserveAspectRatio="none"/>'+
@@ -94,6 +94,7 @@ function step(t){
  if(d<=speed){Object.assign(p,target);target=null;save();render();return}
  p.x+=dx/d*speed;p.y+=dy/d*speed;position(state.who);updateCamera();anim=requestAnimationFrame(step)
 }
+
 
 
 

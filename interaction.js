@@ -16,7 +16,7 @@ function invite(){
 function serve(k){
  if(orders.length===3)orders.shift()
  const x=[845,901,792].find(x=>!orders.some(o=>Math.abs(o.x-x)<43&&Math.abs(o.y-256)<40))||840
- orders.push({kind:k,x,y:256})
+ orders.push({kind:k,x,y:275})
 }
 function dishes(){
  if(loc!=='cafe')return ''
@@ -107,8 +107,8 @@ function finishGesture(e,cancel=false){
  return p&&Math.abs(item.x-p.x)<66&&item.y<p.y+8&&item.y>p.y-245
  })
  if(recipient!==undefined){eat(g.food,recipient);return}
- if(item.x>748&&item.y<347){item.y=256;item.x=clamp(item.x,792,904)}
- else if(item.x<310&&item.y<343)item.y=257
+ if(item.x>748&&item.y<347){item.y=275;item.x=clamp(item.x,792,904)}
+ else if(item.x<310&&item.y<343)item.y=302
  else item.y=clamp(item.y,385,520)
  render();return
  }
@@ -117,7 +117,7 @@ function finishGesture(e,cancel=false){
  if(g.wasSeated&&!g.drag){seated=-1;p.y=448}
  else if(g.wasAsleep&&!g.drag){sleeping=-1;p.x=154;p.y=449}
  else if(g.drag){
- if(loc==='cafe'&&p.x>692&&p.x<839&&p.y<433&&seated<0&&p.age>=2){seated=g.person;p.x=768;p.y=376;cameraX=766}
+ if(loc==='cafe'&&p.x>658&&p.x<839&&p.y<433&&seated<0&&p.age>=2){seated=g.person;p.x=717;p.y=398;cameraX=766}
  else if(loc==='home'&&p.x<266&&p.y<473&&sleeping<0){
  sleeping=g.person;p.x=125;p.y=355;cameraX=125
  }else p.y=clamp(p.y,350,513)
@@ -133,6 +133,7 @@ function finishGesture(e,cancel=false){
 svg.addEventListener('pointerup',e=>finishGesture(e))
 svg.addEventListener('pointercancel',e=>finishGesture(e,true))
 svg.addEventListener('lostpointercapture',e=>finishGesture(e,true))
+
 
 
 

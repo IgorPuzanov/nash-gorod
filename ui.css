@@ -108,3 +108,8 @@ button>*{pointer-events:none}
 @media(orientation:landscape){#toast{top:57px;bottom:auto;max-width:49%;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.sitting .leg{animation:none;transform:rotate(-16deg)}}
 
+.gift .arm{transform:rotate(25deg)}
+#game{background:linear-gradient(#784230,#ffe3bc 45%,#bc765a)}
+.pill,.group,.round,#camera button,#panel{background:#fff4df;border-color:#fffbec;box-shadow:0 3px 0 #b57253,0 4px 10px #67280f52;color:#703c30}
+#scene{background:#f4cba9}
+.gift .arm{transform:rotate(44deg)} .gift .nod{animation:none;transform:rotate(-8deg)}
