@@ -62,3 +62,49 @@ body{background:#35294e;color:#553867;overflow:hidden}
 .walking .arm{animation-name:swing}
 @media(max-width:340px){.group{gap:0;padding:2px}.group button{min-width:42px}.pill{padding:6px 4px}#place{max-width:85px}}
 button>*{pointer-events:none}
+/* Characters animate in local coordinates, translated by the world. */
+.pose{transform-origin:0 -102px}
+.lift{transform-origin:0 -83px}
+.arm,.wave{transform-origin:16px -92px}
+.leg{transform-origin:10px -51px}
+.held .pose{transform:rotate(var(--lean,0deg));transition:transform .16s ease-out}
+.held .arm{animation:reach .45s ease-in-out alternate infinite}
+.held .leg{animation:dangle .39s alternate ease-in-out infinite}
+.held .side1{animation-delay:-.36s}
+.held .nod{animation:look .6s alternate ease-in-out infinite}
+.held .footShadow{opacity:.55}
+.land .lift{animation:settle .37s ease-out}
+.walking .lift{animation:hop .31s infinite ease-in-out}
+.walking .gaze{transform:translateX(var(--gaze))}
+.walking .leg{animation:pace .62s ease-in-out infinite}
+.walking .arm{animation:reach .31s ease-in-out alternate infinite}
+.walking .leg.side1,.walking .arm.side-1{animation-delay:-.31s}
+.sleeping .pose{animation:lie .45s ease-in-out both}
+.sleeping .arm{transform:rotate(8deg)}
+.sleeping .nod{animation:breath 2s ease-in-out infinite alternate}
+[data-do=bed].ready{fill:#fff8c428;stroke:white;stroke-width:3;stroke-dasharray:9 7;rx:20}
+[data-food]{cursor:grab}
+@keyframes lie{from{transform:translate(0,64px)}to{transform:translate(0,9px) rotate(-87deg)}}
+@keyframes reach{from{transform:rotate(-4deg)}to{transform:rotate(-24deg)}}
+@keyframes dangle{from{transform:rotate(-9deg)}to{transform:rotate(4deg) translateY(-5px)}}
+@keyframes look{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes settle{0%{transform:translateY(-21px) rotate(4deg)}42%{transform:translateY(3px) rotate(-2deg)}70%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes pace{0%,100%{transform:rotate(2deg)}25%{transform:translateY(-11px) rotate(-13deg)}55%{transform:rotate(-3deg)}}
+@keyframes hop{50%{transform:translateY(-4px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.sleeping .pose{animation-duration:.01s}.land .lift,.held .arm,.held .leg,.walking .lift,.held .nod{animation:none}}
+
+.walking .gaze{transform:translate(calc(-.5px + var(--gaze)*var(--direction)),1.7px)}
+.walking .leg{animation-name:stepLeg}
+.walking .nod{transform:rotate(calc(var(--direction)*4deg));animation:none}
+.walking .pose{transform:rotate(calc(var(--direction)*3deg))}
+@keyframes stepLeg{0%,100%{transform:translateX(calc(-.45*var(--step)*var(--direction)))}28%{transform:translate(calc(.25*var(--step)*var(--direction)),-10px) rotate(-9deg)}55%{transform:translateX(calc(.7*var(--step)*var(--direction)))}}
+@media(max-width:800px) and (orientation:portrait){#game:not(.dress) #scene{background-color:#645288}}
+.sitting .leg{animation:sitFeet 1.1s ease-in-out infinite alternate}
+.sitting .leg.side1{animation-delay:-1.1s}
+.sitting .arm{transform:rotate(-9deg)}
+.sitting .pose{animation:sitDown .28s ease-out both}
+@keyframes sitDown{from{transform:translateY(-18px)}to{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes sitFeet{from{transform:translateY(-4px) rotate(-14deg)}to{transform:translateY(-11px) rotate(-24deg)}}
+@media(orientation:landscape){#toast{top:57px;bottom:auto;max-width:49%;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.sitting .leg{animation:none;transform:rotate(-16deg)}}
+

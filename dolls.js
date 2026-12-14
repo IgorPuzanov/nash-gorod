@@ -1,5 +1,5 @@
 // Local coordinates in each rig are relative to the feet.
-const colors=['#994929','#ffca68','#bd8758','#494050','#fff4e5','#fa80ac','#bf83ec','#76bafb','#ed692c']
+const colors=['#844433','#f8bc58','#bd8758','#494050','#fff4e5','#fa80ac','#bf83ec','#76bafb','#ed692c']
 const pair=fn=>[-1,1].map(d=>`<g transform="scale(${d} 1)">${fn(d)}</g>`).join('')
 const path=(d,c='none',s='none',w=1)=>`<path d="${d}" fill="${c.startsWith('@')?'url(#'+c.slice(1)+')':c}" stroke="${s}" stroke-width="${w}"/>`
 function gradient(id,list,rad=false,vertical=false){
@@ -13,34 +13,51 @@ const defs='<defs>'+Object.entries(paints).map(([k,v])=>gradient(k,v)).join('')+
  ['#ffdcc0','#dfa077','#ad6849'].map((c,i)=>gradient('skin'+i,[tint(c,.34),c,tint(c,-.03),tint(c,-.14)],true)).join('')+
  ['#af5421','#438bca','#43926e'].map((c,i)=>gradient('iris'+i,['#1d1022','#311b29',c,tint(c,.38)],false,true)).join('')+
  gradient('blush',['#ff6b6da8','#ff877000'],true)+gradient('shadow',['#52346f99','#58479600'],true)+'</defs>'
+// Features are drawn in head space with the eyes just below centre.
+const ink='#291928'
+const lineArt=(d,c,w=1.85)=>path(d,c,ink,w)
 function head(p,f){
- const n=p.hairColor??0,h='@hair'+n,l='@lock'+n,edge=tint(colors[n],-.65),shine=tint(colors[n],.63),skin='@skin'+(p.skin||0)
- const pony=p.hair===1,closed=f==='happy'||f==='tired'||p.lids
- const eye=()=>path(p.brow?'M10 -12Q22 -23 34 -12Q22 -18 10 -10':'M11 -11Q20 -19 32 -13Q20 -15 11 -9',edge)+
- (closed?path(f==='happy'?'M10 7Q21 -7 33 5L37 2':'M10 5Q22 15 34 5L37 6','none','#3a1b26',3):
- `<g class="blink">${path('M8 5C9 -10 34 -12 34 5C35 21 9 23 8 5','#fffbef')}
- <ellipse cx="20" cy="5" rx="10.7" ry="13.1" fill="url(#iris${p.eyes||0})" stroke="#41202b" stroke-width="1.2"/>
- <ellipse cx="20" cy="3" rx="6.7" ry="9.4" fill="#241523"/>
- ${path('M8 5C8 -6 21 -12 32 -6L37 -9L35 -4L40 -5Q36 0 32 2C26 -8 13 -6 8 5','#351421')}
- ${p.lashes?path('M30 -4Q37 -4 39 -12M29 -5Q34 -9 33 -12','none','#371325',2):''}
- <circle cx="16" cy="0" r="4.5" fill="white"/><circle cx="25" cy="11" r="2.4" fill="white"/><circle cx="14" cy="12" r="1.4" fill="#ffd47e"/></g>`)
- return `${pony?path('M-8 -42Q-37 -95 -7 -75Q0 -89 8 -64Q33 -81 26 -63Q18 -54 8 -43Z',h,edge,1.4):''}
- ${path(pony?'M-47 13C-75 -82 70 -82 48 16Q0 59 -47 13':'M-52 39C-58 10 -68 -58 -4 -57Q55 -62 54 5Q55 36 49 46Q10 42 -47 45Z',l,edge,2)}
- ${pair(()=>'<ellipse cx="44" cy="12" rx="8" ry="10" fill="url(#skin'+(p.skin||0)+')" stroke="#b56a56"/><circle cx="46" cy="19" r="3" fill="url(#gold)"/>')}
- ${path('M-44 3C-45 -52 42 -54 44 -2C48 30 27 40 0 41Q-48 40 -44 3Z',skin,'#a95841',1.35)}
- ${pair(()=>'<ellipse cx="31" cy="21" rx="14" ry="9" fill="url(#blush)"/>'+path('M29 19l-2 3m6 -3l-2 3','none','#ef937e',1)+eye())}
- ${path('M-2 16Q0 19 2 16','none','#c8785c',1.4)}
- ${f==='surprise'?'<ellipse cy="26" rx="5" ry="6" fill="#6b2334"/>':f==='happy'||f==='wave'||p.lips?
- path('M-10 23Q0 25 10 23Q9 34 0 34Q-8 34 -10 23','#6e2338','#642133')+path('M-6 30Q0 26 6 30Q1 36 -6 30','#ff8082')+path('M-7 24Q0 28 7 24','#fff'):
- path(f==='tired'?'M-4 26q4 -4 8 0':'M-7 24Q0 30 7 23','none','#882d36',1.9)}
- ${path('M-46 15C-65 -32 -27 -64 12 -52C45 -50 55 -24 45 9Q40 -19 15 -33C0 -16 -33 -25 -46 15Z',h,edge,1.5)}
- ${pair(d=>(pony?'':path('M43 -20Q58 6 48 44L45 36L43 49Q30 47 27 40Q42 36 40 4Q40 -16 29 -27Z',l,edge,1.2))+
- path('M13 -47Q31 -46 41 -24M20 -48Q43 -41 46 -18M42 -21Q50 -2 45 24','none',shine,.85)+
- path('M41 -24l3 6 -2 -2 -1 5 -5 -10 3 2Z',shine))}
- ${path('M14 -45C-1 -56 -37 -48 -44 -10Q-39 -24 -18 -27Q4 -27 14 -45',h)}
- ${path('M11 -48Q-26 -52 -41 -18M7 -50Q-21 -49 -36 -27M-38 5Q-40 29 -37 36M12 -43Q6 -31 -15 -28M17 -46Q16 -31 38 -19','none',shine,1.3)}
- ${path('M-35 -31l4 -8 1 3 5 -7 1 4 6 -4 -4 8 -1 -2 -6 6 1 -4Z',shine)}
- ${pony?pair(()=>path('M0 -52C24 -76 29 -56 24 -45Q20 -41 0 -52Z','@pink','#9b435d',1.5)+path('M3 -52l12 -4 -5 4 7 4Z','#c04c75'))+'<circle cy="-52" r="7" fill="url(#pink)" stroke="#9b435d"/>':''}`
+ const n=p.hairColor||0,c=colors[n],dark=tint(c,-.39),light=tint(c,.33),bright=tint(c,.63),
+ pony=p.hair===1, asleep=f==='sleep'||f==='tired',wide=f==='surprise'||f==='lift',
+ skin=['#ffdfca','#edb289','#c78665'][p.skin||0],brow=wide?-6:0
+ const eye=d=>{
+ const iris=['#b36b45','#71bdf0','#5ab5a2'][p.eyes||0]
+ return `<g transform="translate(0 ${brow})">${lineArt(p.brow?'M13 -13Q21 -25 32 -14Q34 -10 28 -12Q21 -16 16 -10Q11 -9 13 -13Z':'M12 -15Q13 -20 20 -17L31 -12Q35 -8 30 -8L15 -11Q11 -12 12 -15',dark,1.3)}</g>`+
+ (asleep||f==='happy'||p.lids?path(f==='happy'?'M9 9Q19 -5 34 6L38 2':'M9 6Q21 17 34 6L38 8','none',ink,3):
+ `<g class="blink">
+ ${lineArt('M8 5C9 -3 22 -9 34 0C36 10 32 19 21 19Q8 19 8 5Z','#fffdfb',1.5)}
+ <g class="gaze" style="--gaze:${d*2.2}px" transform="translate(-.5 1.7)">
+ <ellipse cx="20" cy="5" rx="${wide?8:9.7}" ry="${wide?9:10.7}" fill="url(#iris${p.eyes||0})" stroke="${ink}" stroke-width="1.3"/>
+ ${path('M12 9Q19 14 28 8Q23 19 15 13Z',tint(iris,.45))}
+ <ellipse cx="20" cy="2" rx="6" ry="7.3" fill="#291d2e"/>
+ <circle cx="${20-d*5}" cy="1" r="3.5" fill="white"/><circle cx="${20+d*4}" cy="10" r="1.6" fill="white"/></g>
+ ${path('M7 7Q8 -9 29 -5Q34 -4 39 -7L36 -2L40 -3Q38 0 34 3C29 -2 16 -5 7 7',ink)}
+ ${p.lashes?path('M32 -3L36 -10M28 -4L30 -11','none',ink,2):''}</g>`)
+ }
+ const loose= lineArt('M-49 9C-55 -16 -44 -49 -16 -53Q3 -62 20 -51C44 -50 58 -19 49 9L44 6Q45 -27 19 -30Q1 -28 -12 -24Q-39 -23 -43 8Z',c)+
+ path('M-47 -16Q-36 -50 0 -48Q-11 -41 -22 -37Q-37 -31 -47 -16M20 -46Q45 -39 48 -13Q36 -33 20 -34Z',light)+
+ lineArt('M5 -39C-12 -29 -18 -32 -30 -22C-49 -5 -31 14 -39 28Q-43 36 -34 38C-42 48 -60 37 -54 24C-67 13 -54 2 -54 -10C-54 -34 -24 -58 5 -48',c)+
+ path('M-49 1Q-42 10 -47 20Q-53 29 -44 37Q-56 33 -51 23Q-60 16 -49 1M-53 -8Q-48 -36 -20 -42Q-43 -32 -53 -8',dark)+
+ path('M-53 -13Q-49 -23 -34 -26L-40 -19L-36 -20L-42 -12Q-49 -13 -53 -8Z',light)+
+ lineArt('M-8 -44C5 -62 42 -43 48 -22C63 5 38 12 51 26Q56 31 60 24Q61 41 43 43C27 44 26 32 33 27Q44 21 36 7C28 -9 39 -23 18 -29Q-6 -29 -8 -44',c)+
+ path('M19 -33Q36 -33 36 -7Q40 -24 19 -33M50 -10Q53 1 43 14C39 22 46 30 53 30Q48 40 34 38Q26 36 37 27Q44 20 39 12Z',dark)+
+ path('M-3 -44Q18 -58 41 -30Q27 -43 10 -41Q2 -40 -3 -44M35 -17Q41 -23 49 -21L52 -14L47 -16L49 -11Q41 -12 36 -8Z',light)+
+ path('M-45 -20l5 -3M39 -16l5 -1M-12 -47Q-25 -46 -32 -40','none',bright,1.7)
+ const tied=lineArt('M-46 5C-59 -68 53 -72 46 6Q39 -9 36 -21Q37 -15 30 -14Q25 -27 8 -30Q-4 -20 -27 -22Q-39 -19 -46 5Z',c)+
+ path('M-40 -19Q-27 -45 4 -44Q-6 -36 -25 -33L-19 -36Q-35 -27 -40 -19M16 -44Q39 -36 42 -16Q33 -32 16 -34Z',light)+
+ lineArt('M-35 -29Q-51 -9 -42 14Q-38 22 -47 23Q-55 15 -50 -7Q-48 -23 -35 -29',c)+
+ lineArt('M30 -31Q51 -18 46 6Q43 16 49 17Q39 25 39 7Q42 -11 30 -31',c)+
+ lineArt('M-13 -47C-33 -60 -9 -81 7 -71Q23 -82 35 -67Q52 -54 33 -40Q24 -31 15 -44Z',c)+
+ path('M6 -65Q29 -82 37 -57Q26 -69 17 -62L21 -66Z',light)+
+ `<g transform="translate(7 -47) rotate(9)">${pair(()=>lineArt('M0 0C21 -24 29 -12 26 4Q24 16 0 3Z','#ff95b5')+path('M5 0L19 -6L13 0L21 6Z','#cb5079')+path('M14 -10L19 -11','none','#fff0de',2))}<circle r="7" fill="#ffb1c4" stroke="${ink}" stroke-width="2"/></g>`
+ return `<g stroke-linejoin="round" stroke-linecap="round">
+ ${lineArt(pony?'M-42 20Q-58 -58 3 -53Q59 -47 42 26Q0 47 -42 20':'M-53 12C-63 -69 58 -75 51 13Q65 27 53 36Q56 48 37 46Q31 54 20 44L-19 44Q-36 58 -45 43Q-63 49 -57 29Z',dark)}
+ ${pair(()=>lineArt('M41 2Q55 -4 51 12Q49 22 40 19',skin)+path('M44 10Q50 5 47 13','none','#d48a76',1.6))}
+ ${lineArt('M-44 -1C-44 -57 43 -54 44 -3C45 7 46 17 39 26C23 46 -23 46 -39 26Q-47 16 -44 -1Z',skin,2.1)}
+ ${path('M-42 0Q-29 -28 0 -25Q34 -28 42 3Q45 -39 0 -39Q-42 -37 -42 0','#da8a775e')}
+ ${pair(d=>'<ellipse cx="30" cy="21" rx="14" ry="9" fill="url(#blush)"/>'+eye(d)+'<g fill="#b26857" opacity=".66"><circle cx="13" cy="20" r=".9"/><circle cx="18" cy="22" r=".8"/><circle cx="9" cy="23" r=".8"/></g>')}
+ ${path('M-2 19Q0 16 2 19','none','#a85c52',1.5)}
+ ${wide?lineArt('M-6 30Q-8 20 0 21Q7 21 6 30Z','#823444',1.6)+path('M-5 29Q0 24 5 29','#ff8e9e'):f==='happy'||f==='wave'||p.lips&&!asleep?lineArt('M-9 24Q0 26 9 24Q1 42 -9 24','#a43651',1.5)+path('M-6 25H6Q0 30 -6 25','#fff'):path('M-8 25Q0 35 8 25Q1 27 -8 25','#e65b76')+path('M-8 25Q0 30 8 25','none','#7e3645',1.5)}
+ ${pony?tied:loose}</g>`
 }
-
 
